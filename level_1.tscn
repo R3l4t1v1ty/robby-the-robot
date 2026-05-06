@@ -1,0 +1,149 @@
+[gd_scene load_steps=11 format=3 uid="uid://drpbam6lpo1w6"]
+
+[ext_resource type="Script" uid="uid://pmyam352vxb0" path="res://level_1.gd" id="1_5hph3"]
+[ext_resource type="PackedScene" uid="uid://df5wqp0sc1el8" path="res://player.tscn" id="1_hbghi"]
+[ext_resource type="MeshLibrary" uid="uid://dld4yse0lys7m" path="res://assets/world_blocks_v1.tres" id="1_rka8t"]
+[ext_resource type="PackedScene" uid="uid://lhpiv32chaun" path="res://coin.tscn" id="3_hn12h"]
+[ext_resource type="Environment" uid="uid://be2ln8q1be7ta" path="res://environment_1.tres" id="4_ihfcg"]
+[ext_resource type="PackedScene" uid="uid://s4dvmrbpry3n" path="res://cube.tscn" id="5_rka8t"]
+[ext_resource type="PackedScene" uid="uid://cy4eagyk0cru2" path="res://enemy.tscn" id="7_bjebc"]
+[ext_resource type="PackedScene" uid="uid://cjheq2fs6n65r" path="res://hud.tscn" id="7_j7kpp"]
+[ext_resource type="PackedScene" uid="uid://0jjdicm2rlmx" path="res://platform.tscn" id="9_5rr72"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ihfcg"]
+
+[node name="Level1" type="Node3D"]
+script = ExtResource("1_5hph3")
+
+[node name="GridMap" type="GridMap" parent="."]
+mesh_library = ExtResource("1_rka8t")
+collision_layer = 2
+collision_mask = 13
+data = {
+"cells": PackedInt32Array(-1, 1, 0, -65536, 1, 0, -65535, 1, 0, -65534, 1, 0, -2, 1, 0, -3, 1, 0, -65534, 0, 0, -65534, 65535, 0, -65534, 65534, 0, -65534, 65533, 0, -65534, 65532, 0, -3, 0, 0, -3, 65535, 0, -3, 65534, 0, -3, 65533, 0, -3, 65532, 0, -2, 65532, 0, -1, 65532, 0, -65536, 65532, 0, -65535, 65532, 0, -65535, 65533, 0, -65535, 65534, 0, -65535, 65535, 0, -65535, 0, 0, -65536, 0, 0, -1, 0, 0, -2, 0, 0, -2, 65535, 0, -2, 65534, 0, -2, 65533, 0, -1, 65533, 0, -65536, 65533, 0, -65536, 65534, 0, -65536, 65535, 0, -1, 65535, 0, -1, 65534, 0, -65533, 65532, 5, -65533, 65533, 5, -65533, 65534, 655361, -65533, 65535, 5, -65533, 0, 5, -65533, 1, 5, -3, 65531, 1048581, -2, 65531, 1048581, -1, 65531, 1048581, -65536, 65531, 655360, -65535, 65531, 655360, -65534, 65531, 1048581, -4, 65532, 655365, -4, 65533, 655365, -4, 65534, 655360, -4, 65535, 655360, -4, 0, 655365, -4, 1, 655365, -3, 2, 1441797, -2, 2, 1441797, -1, 2, 1048576, -65536, 2, 1048576, -65535, 2, 1048576, -65534, 2, 1048576, -4, 2, 1441798, -65533, 2, 1441797, -65533, 65531, 1048582, -4, 65531, 655366, 65531, 65534, 655362, 65531, 65535, 655362, 65530, 65534, 655361, 65530, 65535, 655361, -65535, 65530, 1441793, -65536, 65530, 1441793, -65536, 65529, 1441795, -65535, 65529, 1441796, -65535, 65528, 655362, -65536, 65528, 655363, 65529, 65534, 655360, 65529, 65535, 655360, 65529, 0, 655360, 65529, 1, 655360, 65529, 2, 655360, 65529, 3, 1441797, 65529, 65533, 655360, 65528, 65532, 655360, 65529, 65532, 655360, 65528, 65533, 655360, 65528, 65534, 655360, 65528, 65535, 655360, 65528, 0, 655360, 65528, 1, 655360, 65528, 2, 655360, 65528, 3, 1441797, -131070, 65528, 1441797, -131070, 65527, 655360, -131069, 65528, 1441797, -131069, 65527, 655360, -131068, 65527, 655360, -131067, 65527, 655360, -131067, 65528, 655360, -131068, 65528, 1441797, -131066, 65529, 655365, -131066, 65528, 655360, -131065, 65528, 655360, -131065, 65529, 5, -131065, 65530, 655360, -131066, 65530, 655360, -131066, 65531, 655360, -131066, 65532, 655360, -131065, 65532, 655360, -131065, 65533, 655360, -131065, 65534, 655360, -131066, 65534, 655360, -131066, 65535, 655360, -131066, 0, 655360, -131065, 0, 655360, -131065, 1, 655365, -131065, 2, 655360, -131066, 2, 655360, -65532, 2, 655361, -65531, 2, 655362, -65535, 65527, 655362, -65536, 65527, 655363, 65529, 65531, 1048581, 65528, 65531, 1048581, 131066, 65531, 2, 131066, 65532, 2, 131067, 65531, 1, 131067, 65532, 1, 196604, 65531, 2, 196604, 65532, 2, 196605, 65531, 1, 196605, 65532, 1, 196606, 65531, 0, 196606, 65532, 1048581, 196606, 65533, 0, 196607, 65531, 0, 131072, 65531, 0, 131072, 65532, 0, 131072, 65533, 0, 196607, 65533, 0, 196607, 65532, 1048581, 131073, 65531, 0, 131073, 65532, 0, 131073, 65533, 0, 131073, 65534, 0, 131072, 65534, 0, 196607, 65534, 0, 196606, 65534, 0, 196606, 65530, 655360, 196607, 65530, 655360, 131072, 65530, 1048581, 131073, 65530, 1048581, 131074, 65530, 1048582, 131074, 65531, 5, 131074, 65532, 5, 131074, 65533, 5, 131074, 65534, 5, 131073, 65535, 0, 131072, 65535, 0, 196607, 65535, 1441797, 196606, 65535, 1441797, 196605, 65534, 655365, 196605, 65533, 655365, 196605, 65530, 655366, 196605, 65535, 1441798, 131074, 65535, 6, 131073, 0, 1048577, 131072, 0, 1048577, -65536, 3, 1048576, -65535, 3, 1048576, -65534, 3, 5, -65535, 4, 1048576, -65536, 4, 1048576, -65534, 4, 5, -1, 3, 655365, -1, 4, 655365, -1, 5, 1441798, -65536, 5, 1441797, -65535, 5, 1441797, -65534, 5, 6, 0, 0, 3, 0, 65535, 655361, 65535, 65535, 0, 65535, 0, 3, 65535, 65534, 3, 0, 65534, 3, 65534, 65535, 0, 1, 65535, 3, 1, 0, 655364, 1, 65534, 1441796, -131064, 1, 5, -131067, 65532, 655365, -131064, 65532, 5, -131064, 65534, 5, -131067, 65534, 655365, -131069, 65526, 1048581, -131068, 65526, 1048582, -131070, 65526, 655366)
+}
+metadata/_editor_floor_ = Vector3(0, 2, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.756493, 0.538274, -0.371455, 1.35699e-08, 0.567973, 0.823047, 0.654002, -0.622629, 0.429668, -2.64027, 5.21493, 2.87479)
+shadow_enabled = true
+
+[node name="Player" parent="." instance=ExtResource("1_hbghi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97854, 7.76667, 8.88138)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("4_ihfcg")
+
+[node name="FallZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -12.6948, 0)
+collision_layer = 16
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FallZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 0)
+shape = SubResource("WorldBoundaryShape3D_ihfcg")
+
+[node name="Cubes" type="Node3D" parent="."]
+
+[node name="Cube" parent="Cubes" instance=ExtResource("5_rka8t")]
+transform = Transform3D(0.899657, 0.17022, 0.402048, -0.436598, 0.350758, 0.828463, 0, -0.920866, 0.389879, -0.475409, 10.0799, -3.1131)
+
+[node name="Cube2" parent="Cubes" instance=ExtResource("5_rka8t")]
+transform = Transform3D(-0.673851, 0.738867, 0, -0.709666, -0.64722, 0.278354, 0.205667, 0.187569, 0.960478, 4.54561, 11.9587, -4.63227)
+
+[node name="Cube3" parent="Cubes" instance=ExtResource("5_rka8t")]
+transform = Transform3D(0.759859, -0.159555, -0.630203, 0.033666, 0.97777, -0.20696, 0.649215, 0.136044, 0.748339, -0.760283, 12.2107, -5.68841)
+
+[node name="Coins" type="Node3D" parent="."]
+
+[node name="Coin1" parent="Coins" node_paths=PackedStringArray("hud") instance=ExtResource("3_hn12h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.74577, 0.739026, -8)
+hud = NodePath("../../HUD")
+
+[node name="Coin" parent="Coins" node_paths=PackedStringArray("hud") instance=ExtResource("3_hn12h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.84016, 0.706731, -6.51489)
+hud = NodePath("../../HUD")
+
+[node name="Coin2" parent="Coins" node_paths=PackedStringArray("hud") instance=ExtResource("3_hn12h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1, 4)
+hud = NodePath("../../HUD")
+
+[node name="Coin3" parent="Coins" node_paths=PackedStringArray("hud") instance=ExtResource("3_hn12h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 7, -10)
+hud = NodePath("../../HUD")
+
+[node name="Coin4" parent="Coins" node_paths=PackedStringArray("hud") instance=ExtResource("3_hn12h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 7, -2)
+hud = NodePath("../../HUD")
+
+[node name="Coin5" parent="Coins" node_paths=PackedStringArray("hud") instance=ExtResource("3_hn12h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 3, 6)
+hud = NodePath("../../HUD")
+
+[node name="Coin6" parent="Coins" node_paths=PackedStringArray("hud") instance=ExtResource("3_hn12h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, -1, -1)
+hud = NodePath("../../HUD")
+
+[node name="Coin7" parent="Coins" node_paths=PackedStringArray("hud") instance=ExtResource("3_hn12h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, -1, -5)
+hud = NodePath("../../HUD")
+
+[node name="Coin8" parent="Coins" node_paths=PackedStringArray("hud") instance=ExtResource("3_hn12h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, -1, -9)
+hud = NodePath("../../HUD")
+
+[node name="Enemies" type="Node3D" parent="."]
+
+[node name="Enemy" parent="Enemies" instance=ExtResource("7_bjebc")]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 2.11436, 0, 2.80688)
+direction = Vector3(1, 0, 0)
+
+[node name="Enemy2" parent="Enemies" instance=ExtResource("7_bjebc")]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 7.07228, -4.76837e-07, -1.18646)
+
+[node name="Enemy3" parent="Enemies" instance=ExtResource("7_bjebc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.69435, -9.53674e-07, -6.37744)
+direction = Vector3(0, 0, -1)
+
+[node name="Enemy4" parent="Enemies" instance=ExtResource("7_bjebc")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2, 6, -3)
+direction = Vector3(1, 0, 0)
+
+[node name="Enemy5" parent="Enemies" instance=ExtResource("7_bjebc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 6, -5)
+direction = Vector3(0, 0, -1)
+
+[node name="Enemy6" parent="Enemies" instance=ExtResource("7_bjebc")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 7, -2, -17)
+
+[node name="Enemy7" parent="Enemies" instance=ExtResource("7_bjebc")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 14, -2, -13)
+direction = Vector3(-1, 0, 0)
+
+[node name="Enemy8" parent="Enemies" instance=ExtResource("7_bjebc")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 14, -2, -7)
+direction = Vector3(1, 0, 0)
+
+[node name="Enemy9" parent="Enemies" instance=ExtResource("7_bjebc")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 14, -2, -3)
+direction = Vector3(-1, 0, 0)
+
+[node name="Enemy10" parent="Enemies" instance=ExtResource("7_bjebc")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 16, -2, 3)
+direction = Vector3(1, 0, 0)
+
+[node name="Enemy11" parent="Enemies" instance=ExtResource("7_bjebc")]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -13, 2, -1)
+
+[node name="Enemy12" parent="Enemies" instance=ExtResource("7_bjebc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 2, -1)
+direction = Vector3(0, 0, -1)
+
+[node name="HUD" parent="." instance=ExtResource("7_j7kpp")]
+
+[node name="Platforms" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -2, -15)
+
+[node name="Platform" parent="Platforms" instance=ExtResource("9_5rr72")]
+pos = Array[Vector3]([Vector3(0, 7, 0), Vector3(0, 0, 0)])
+
+[connection signal="body_entered" from="FallZone" to="Player" method="_on_fall_zone_body_entered"]

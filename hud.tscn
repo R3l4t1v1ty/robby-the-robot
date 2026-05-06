@@ -1,0 +1,50 @@
+[gd_scene load_steps=5 format=3 uid="uid://cjheq2fs6n65r"]
+
+[ext_resource type="Script" uid="uid://b8hp1wd46urb1" path="res://hud.gd" id="1_8sq4i"]
+[ext_resource type="Texture2D" uid="uid://dc4dueyw5giil" path="res://coin.png" id="1_37p78"]
+[ext_resource type="FontFile" uid="uid://cf4qsu2uqdrd1" path="res://FrancoisOne-Regular.ttf" id="2_64ctp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n2snw"]
+bg_color = Color(0.1, 0.076, 0.088, 0.784314)
+corner_radius_top_left = 15
+corner_radius_top_right = 5
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 5
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_8sq4i")
+
+[node name="Panel" type="Panel" parent="."]
+offset_left = 43.0
+offset_top = 25.0
+offset_right = 208.0
+offset_bottom = 65.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_n2snw")
+
+[node name="TextureRect" type="TextureRect" parent="Panel"]
+layout_mode = 0
+offset_left = 8.0
+offset_right = 48.0
+offset_bottom = 40.0
+texture = ExtResource("1_37p78")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 1.0
+offset_right = 69.0
+offset_bottom = 106.0
+theme_override_fonts/font = ExtResource("2_64ctp")
+theme_override_font_sizes/font_size = 25
+text = "X
+"
+
+[node name="CoinsNumLabel" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 99.0
+offset_right = 139.0
+offset_bottom = 37.0
+theme_override_fonts/font = ExtResource("2_64ctp")
+theme_override_font_sizes/font_size = 25
+text = "##"
